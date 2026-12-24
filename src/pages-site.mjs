@@ -10,7 +10,7 @@ const QUESTIONS = [
   ['What will it cost?', `${OURS.monthly} a month or ${OURS.yearly} a year, as planned. There is no weekly plan. Prices may change before the apps open.`],
   ['Will there be coins?', 'No coins are planned.'],
   ['Are there ads?', `As planned, not with a plan. Without one, ${WITHOUT_PLAN}.`],
-  [`What do I get for ${OURS.monthly} a month?`, `As planned, ${WITH_PLAN}. ${OURS.yearly} a year gets you the same. Without a plan, ${WITHOUT_PLAN}, and an ending is ${OURS.ending}.`],
+  [`What do I get for ${OURS.monthly} a month?`, `As planned, ${WITH_PLAN}. ${OURS.yearly} a year gets you the same. Without a plan, ${WITHOUT_PLAN}, and an ending is ${OURS.ending}, up to three across all series.`],
   ['How do the endings work?', `You pick. ${ENDINGS}`],
   ['Is it made with AI?', 'Yes. The series will be made with AI. The people in the pictures are not real and the stories are fiction.'],
   ['What can I watch first?', `Six series are in planning, with African and African American leads: ${SHOWS.map((s) => s.title).join(', ')}.`],
@@ -26,14 +26,14 @@ export const sitePages = () => [
     crumbs: [['Price and how it works', '/how-it-works/']],
     main: `<section class="lead"><p class="soonline">${SOON}</p>
 <h1>What K.E.T. will cost, and how it works</h1>
-<p class="answer">${FULL} is planned at ${OURS.monthly} a month or ${OURS.yearly} a year. There are no coins and no weekly plan. A plan has no ads. Without one, ads play before episodes from episode ${OURS.adFromEpisode}. You pick each series’ ending. ${ENDINGS} The apps are not out yet.</p></section>
+<p class="answer">${FULL} is planned at ${OURS.monthly} a month or ${OURS.yearly} a year. There are no coins and no weekly plan. A plan has no ads. Without one, ads play before episodes from episode ${OURS.adFromEpisode}. ${ENDINGS} The apps are not out yet.</p></section>
 <section><h2>The planned price</h2>
 ${table('Planned, and may change before the apps open.', ['What', 'Planned'], [
     ['Monthly plan', `${OURS.monthly} a month`],
     ['Yearly plan', `${OURS.yearly} a year`],
     ['Weekly plan', 'None'],
     ['Coins', 'None'],
-    ['Without a plan', `Episodes 1 to ${OURS.adFromEpisode - 1} free with no ads; from episode ${OURS.adFromEpisode} free with one ad before each; an ending is ${OURS.ending}`],
+    ['Without a plan', `Episodes 1 to ${OURS.adFromEpisode - 1} free with no ads; from episode ${OURS.adFromEpisode} free with one ad before each; an ending is ${OURS.ending}, up to three across all series`],
     ['With a plan', WITH_PLAN[0].toUpperCase() + WITH_PLAN.slice(1)],
   ])}
 </section>

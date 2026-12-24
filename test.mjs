@@ -152,7 +152,7 @@ test('a link to nowhere fails, and so does a page more than two clicks from home
 test('a PUBLIC build is refused while the company, email or address is not real', () => {
   assert.throws(() => checkConfig({ ...LIVE, COMPANY_NAME: ' ' }), /COMPANY_NAME is empty/);
   assert.throws(() => checkConfig({ ...LIVE, CONTACT_EMAIL: '' }), /CONTACT_EMAIL is empty/);
-  assert.throws(() => checkConfig({ ...LIVE, SITE_URL: defaults.SITE_URL }), /example address/);
+  assert.throws(() => checkConfig({ ...LIVE, SITE_URL: 'https://kerseta-tv.example.workers.dev' }), /example address/);
   assert.throws(() => checkConfig({ ...LIVE, SITE_URL: 'https://kerseta.test/' }), /SITE_URL/);
   assert.throws(() => checkConfig({ ...LIVE, REDIRECT_TO: 'https://x.workers.dev' }), /REDIRECT_TO/);
   checkConfig(LIVE);

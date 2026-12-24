@@ -337,7 +337,7 @@ const ALTS = [
       sec('If you stop where the free episodes stop', p('Nothing says you have to pay anyone. Watching only what is open on several apps costs your time and nothing else.')),
     ],
     notRight: ['You love NetShort’s werewolf and fantasy stories. Ours are family, faith, romance, money, mystery and inheritance dramas.', 'You want offline downloads, which NetShort lists for supported content.', 'You need something open today.'],
-    faq: [['Which short drama apps let you watch free?', 'On 23 Dec 2026, NetShort described free early episodes, Mansa a free start to every series and AfroShorts free content without an account. Each sets its own limits.'], ['Will K.E.T. be free to watch?', 'Partly, as planned: the first six episodes of every series with no ads. Without a plan, one ad plays before each episode after that, and an ending is $0.99.']],
+    faq: [['Which short drama apps let you watch free?', 'On 23 Dec 2026, NetShort described free early episodes, Mansa a free start to every series and AfroShorts free content without an account. Each sets its own limits.'], ['Will K.E.T. be free to watch?', 'Partly, as planned: the first six episodes of every series with no ads. Without a plan, one ad plays before each episode after that, and an ending is $0.99, up to three across all series.']],
   },
   { id: 'dramawave', art: 'heir', label: 'DramaWave alternatives',
     title: 'DramaWave alternatives with a smaller monthly bill',
