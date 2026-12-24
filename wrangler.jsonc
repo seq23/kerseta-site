@@ -1,7 +1,7 @@
 // Written by build.mjs from site.config.mjs. Do not edit by hand.
 {
   "name": "kerseta-tv",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "assets": {
     "directory": "./dist",

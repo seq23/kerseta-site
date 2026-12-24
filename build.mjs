@@ -55,7 +55,7 @@ const shotRules = () => SCENE.map((f, i) => `.k${i + 1}{--o:${f.o};--still:${f.t
 export function wranglerConfig(config, out = './dist') {
   return `// Written by build.mjs from site.config.mjs. Do not edit by hand.\n${JSON.stringify({
     name: 'kerseta-tv',
-    compatibility_date: '2026-12-01',
+    compatibility_date: '2026-11-01',
     workers_dev: true,
     ...(config.REDIRECT_TO ? { main: './worker.js', vars: { REDIRECT_TO: config.REDIRECT_TO, PUBLIC: String(config.PUBLIC) } } : {}),
     assets: { directory: out, not_found_handling: '404-page', ...(config.REDIRECT_TO ? { binding: 'ASSETS', run_worker_first: true } : {}) },
