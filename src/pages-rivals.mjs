@@ -224,7 +224,7 @@ const ALTS = [
     title: 'Mansa alternatives: compare the yearly price',
     desc: `Mansa listed ${price('mansa', 1)}; AfroShorts ${price('afroshorts', 1)}; our plan is ${Y}. What each offers for Black stories.`,
     h1: `A Mansa alternative: ${Y} a year planned, against ${RIVALS.mansa.plans[1][1]} listed.`,
-    answer: `The nearest alternatives to Mansa for Black and African stories are AfroShorts, open today at ${price('afroshorts', 1)}, and ${OURS.name}, coming soon at a planned ${Y} a year with no coins. Mansa listed ${price('mansa', 1)} on 23 Dec 2026.`,
+    answer: `Two Mansa alternatives for Black and African stories are AfroShorts, open today at ${price('afroshorts', 1)}, and ${OURS.name}, coming soon at a planned ${Y} a year with no coins. Mansa listed ${price('mansa', 1)} on 23 Dec 2026.`,
     body: () => [
       sec('The yearly maths', vs('Mansa', [
         ['A year, up front', RIVALS.mansa.plans[1][1], Y],
