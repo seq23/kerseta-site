@@ -1,13 +1,14 @@
 // The compare index and the seventeen search pages. Each page has its own words; prices come from data.mjs.
 import { OURS, RIVALS, STORE_HELP } from '../data.mjs';
-import { esc, FULL, SOON, PLANNED, ENDINGS, art, table, faqBlock, day } from './templates.mjs';
+import { esc, FULL, SOON, PLANNED, ENDINGS, WITHOUT_PLAN, WITH_PLAN, PLAN_GETS, art, table, faqBlock, day } from './templates.mjs';
 
 const LISTED = `listed in the US App Store on ${day('2026-12-23')}`;
 const M = OURS.monthly, Y = OURS.yearly;
 const p = (...t) => t.map((x) => `<p>${x}</p>`).join('\n');
 const sec = (h, ...body) => `<section><h2>${h}</h2>${body.join('\n')}</section>`;
 const price = (id, i) => { const [, amount, per] = RIVALS[id].plans[i]; return `${amount}${per ? ' ' + per : ''}`; };
-const vs = (them, rows, note) => table(note ?? `Theirs as ${LISTED}. Ours planned.`, ['', them, 'K.E.T. (planned)'], rows);
+const vs = (id, rows, note) => table(note ?? `Theirs as ${LISTED}. Ours planned.`, ['', RIVALS[id].name, 'K.E.T. (planned)'],
+  [...rows, ['What a plan gets you', RIVALS[id].gets, PLAN_GETS]]);
 
 function listing(id) {
   const r = RIVALS[id];
@@ -25,14 +26,14 @@ const PROMO = [
     body: () => [
       sec('What ReelShort puts a price on', listing('reelshort'), p('The listing text says billing is weekly. Two other plans are named only “subscription”, with no period shown, so we do not guess what they cover. The contents of the one-time purchases are not stated either.')),
       sec('Looking for a ReelShort discount code or free coins?', p('ReelShort’s listing says a plan opens all of its series while it is active. Its web terms say coins and virtual goods are non-refundable, so think twice before buying a pile of coins to chase one story.', 'We could not confirm from their own pages what daily check-ins or ad unlocks give, so we make no claim about them. The safe places to look for an offer are the app itself and ReelShort’s own messages to you. A page that promises coins if you hand over your ReelShort login is not ReelShort, and doing so puts your account at risk.')),
-      sec('Side by side', vs('ReelShort', [
+      sec('Side by side', vs('reelshort', [
         ['Lowest period stated', price('reelshort', 0), `${M} a month`],
         ['Weekly billing', 'Yes, per the listing', 'No weekly plan'],
         ['Coins', 'Sold; terms call them non-refundable', 'No coins'],
       ])),
     ],
     notRight: ['You want to watch something tonight. ReelShort is open and adds new series daily by its own account; we are not open yet.', 'You follow a ReelShort story that is only there. Our six series are different stories.', 'You only want a month of one show and already have coins sitting in your ReelShort account. Spend those first.'],
-    faq: [['Does K.E.T. have a ReelShort code?', 'No. We do not sell or give out codes for ReelShort, and we have no link with ReelShort.'], ['Are ReelShort coins refundable?', 'ReelShort’s web terms say coins and virtual goods are non-refundable. Check the current terms, and your app store’s own refund rules, before buying.']],
+    faq: [['Is there a ReelShort discount code or a free trial?', 'We read ReelShort’s App Store listing on 23 Dec 2026 and it states neither. That does not prove there is none. What it does say is that a plan opens all of its series while it is active, so read the offer on your own screen. We sell no ReelShort codes.'], ['Are ReelShort coins refundable?', 'ReelShort’s web terms say coins and virtual goods are non-refundable. Check the current terms, and your app store’s own refund rules, before buying.']],
   },
   { id: 'dramabox', art: 'crown', label: 'DramaBox promo code',
     title: 'DramaBox promo code: read this before you search',
@@ -42,13 +43,13 @@ const PROMO = [
     body: () => [
       sec('The three memberships and the special offers', listing('dramabox'), p('Because the listing does not say how long each membership lasts, we will not put it next to our monthly price. DramaBox’s terms say billing is weekly or yearly, so open the plan screen and read the period before you agree to anything.')),
       sec('What DramaBox says about coins and promotions', p('DramaBox is free to use with an optional subscription, according to its Google Play listing. Its terms say coins have no cash value and are generally non-refundable, and that a promotion may carry rules of its own.', 'That last line matters if you do find a discount offer: the offer’s own rules can set an end date or limit what it covers. Read them where the offer is made. We could not confirm what daily check-ins give, so we say nothing about them.')),
-      sec('Where we differ', vs('DramaBox', [
+      sec('Where we differ', vs('dramabox', [
         ['Coins', 'Its terms describe coins', 'No coins'],
         ['Billing periods', 'Weekly or yearly, per its terms', 'Monthly or yearly, never weekly'],
-      ], 'DramaBox from its terms, read 23 Dec 2026. Ours planned.')),
+      ], 'DramaBox from its terms and listing, read 23 Dec 2026. Ours planned.')),
     ],
-    notRight: ['Ad-free viewing matters most to you. DramaBox says its subscribers get it; our plan has an ad before episodes from episode 7 and we have not said a plan removes it.', 'You want a large library today. Six series in planning is a small shelf.'],
-    faq: [['Is there a DramaBox promo code here?', 'No. We have no DramaBox codes, sell none, and are not connected to DramaBox.'], ['How long does a DramaBox membership last?', 'The US App Store listing we read shows three membership prices without a period. Check the period on the payment screen before you confirm.']],
+    notRight: ['You want ad-free viewing today. DramaBox’s listing describes it now; our plan with no ads is not open yet.', 'You want a large library today. Six series in planning is a small shelf.'],
+    faq: [['Is there a DramaBox discount code or a free trial?', 'Neither is stated on the DramaBox listings we read on 23 Dec 2026, and that cannot rule one out. DramaBox’s terms say a promotion may carry rules of its own, so read them where the offer is made. We sell no DramaBox codes.'], ['How long does a DramaBox membership last?', 'The US App Store listing we read shows three membership prices without a period. Check the period on the payment screen before you confirm.']],
   },
   { id: 'mansa', art: 'heir', label: 'Mansa promo code',
     title: 'Mansa promo code and free coins: what Mansa says',
@@ -58,14 +59,14 @@ const PROMO = [
     body: () => [
       sec('How Mansa says you earn coins', p('Mansa’s listing says every series starts free. Coins come from daily check-ins, comments and streaks, or you buy them. So the honest answer to “free coins” on Mansa is to use what Mansa already offers inside its app, not a code from a stranger.', 'Its terms say coins are not refundable unless the law requires it, and that a subscription renews until you cancel. Payments made on its website run through Stripe, according to its payments page.')),
       sec('Premium and coin packs', listing('mansa')),
-      sec('A year side by side', vs('Mansa', [
+      sec('A year side by side', vs('mansa', [
         ['A year', RIVALS.mansa.plans[1][1], Y],
         ['A month', RIVALS.mansa.plans[0][1], M],
         ['Coins to buy', `Packs from ${RIVALS.mansa.packs[0][1]}`, 'No coins'],
       ])),
     ],
     notRight: ['You want Black stories on your screen this week. Mansa is open, creator-led, and says it has live TV and films free to watch. We have nothing to watch yet.', 'You are happy earning coins with daily check-ins and never pay. Then price makes little difference to you.'],
-    faq: [['Do you sell Mansa coins or codes?', 'No. We sell nothing from Mansa and have no link with Mansa.'], ['Is Mansa’s yearly plan more than yours?', `On 23 Dec 2026 Mansa listed ${RIVALS.mansa.plans[1][1]} a year in the US App Store. We plan ${Y} a year. Their listed price can change, and ours is a plan.`]],
+    faq: [['Is there a Mansa discount code or a free trial?', 'We saw neither in Mansa’s App Store listing or terms on 23 Dec 2026, though Mansa may still run one. What its listing does offer is a free start to every series and coins for daily check-ins. We sell nothing from Mansa.'], ['Is Mansa’s yearly plan more than yours?', `On 23 Dec 2026 Mansa listed ${RIVALS.mansa.plans[1][1]} a year in the US App Store. We plan ${Y} a year. Their listed price can change, and ours is a plan.`]],
   },
   { id: 'goodshort', art: 'unicorn', label: 'GoodShort promo code',
     title: 'GoodShort promo code and check-in rewards',
@@ -75,13 +76,13 @@ const PROMO = [
     body: () => [
       sec('Check-ins first, codes second', p('According to GoodShort’s Google Play listing, checking in each day earns points that stretch VIP benefits. That is the one reward route we could confirm in its own words.', 'Its terms of use also mention promotions that come with their own rules. If an offer turns up inside the app, read those rules before you count on it, especially the end date.')),
       sec('Weekly plans and coin packs', listing('goodshort'), p('Several names on the listing look alike, so the price on your own payment screen is the one that counts.')),
-      sec('Month against week', vs('GoodShort', [
+      sec('Month against week', vs('goodshort', [
         ['Shortest plan', price('goodshort', 0), `No weekly plan; ${M} a month`],
         ['Coin packs', `${RIVALS.goodshort.packs[0][1]} to ${RIVALS.goodshort.packs[4][1]}`, 'No coins'],
       ])),
     ],
     notRight: ['You check in every day and your points already keep VIP open.', 'You want an ad-free premium drama tonight, which GoodShort says it offers.', 'You prefer to pay for one week and stop. We plan no weekly plan.'],
-    faq: [['Can K.E.T. give me a GoodShort code?', 'No. We do not have, sell or make GoodShort codes, and GoodShort has no link with us.'], ['Do GoodShort check-ins give free coins?', 'Its listing describes points that extend VIP benefits. We did not confirm that check-ins give coins.']],
+    faq: [['Is there a GoodShort discount code or a free trial?', 'Neither was stated on the GoodShort listings we read on 23 Dec 2026, which is not proof of none. Its Google Play listing says daily check-ins earn points that extend VIP. We have no GoodShort codes to give.'], ['Do GoodShort check-ins give free coins?', 'Its listing describes points that extend VIP benefits. We did not confirm that check-ins give coins.']],
   },
   { id: 'shortmax', art: 'lagos', label: 'ShortMax promo code',
     title: 'ShortMax promo code: what the listing shows',
@@ -91,13 +92,13 @@ const PROMO = [
     body: () => [
       sec('What we can and cannot tell you', p('ShortMax describes itself as quick episodes to watch anywhere. On codes and rewards, its pages that we read say nothing, and we will not fill that gap with rumour.', 'If you want a discount, look inside the app and in your app store’s own offers. Be wary of pages that ask you to finish a survey or install something to “unlock” a code.')),
       sec('Passes and one-time buys', listing('shortmax'), p('Two different prices share the name Weekly Pass Pro. Check which one your screen shows.')),
-      sec('The planned difference', vs('ShortMax', [
+      sec('The planned difference', vs('shortmax', [
         ['Shortest plan', price('shortmax', 0), `No weekly plan; ${M} a month`],
         ['Upper weekly price', price('shortmax', 1), `${Y} for a whole year`],
       ])),
     ],
     notRight: ['You want one week of a ShortMax title and nothing after.', 'Its shows are what you are after. Ours are new series with African and African American leads, and none is out yet.'],
-    faq: [['Is there a working ShortMax code?', 'We do not know of one and do not sell any. We are not connected with ShortMax.'], ['What did ShortMax’s weekly pass cost?', `The US App Store listed Weekly Pass Pro at ${RIVALS.shortmax.plans[0][1]} and ${RIVALS.shortmax.plans[1][1]} on 23 Dec 2026.`]],
+    faq: [['Is there a ShortMax discount code or a free trial?', 'ShortMax’s App Store listing said nothing about either on 23 Dec 2026, so we cannot say whether one exists. Check the payment screen and your app store’s own offers. We do not sell ShortMax codes.'], ['What did ShortMax’s weekly pass cost?', `The US App Store listed Weekly Pass Pro at ${RIVALS.shortmax.plans[0][1]} and ${RIVALS.shortmax.plans[1][1]} on 23 Dec 2026.`]],
   },
   { id: 'netshort', art: 'address', label: 'NetShort promo code',
     title: 'NetShort promo code and free episodes',
@@ -107,13 +108,13 @@ const PROMO = [
     body: () => [
       sec('Where NetShort starts charging', p('The part that sends people searching for a code is the middle of a story. NetShort’s answer page describes a mix: some episodes open, later ones gated by coins, a plan, watching ads, or VIP.', 'Before buying, look at how many episodes remain and which of those four the next one asks for. That tells you more than any coupon page will.')),
       sec('Four weekly VIP prices', listing('netshort')),
-      sec('A plain comparison', vs('NetShort', [
+      sec('A plain comparison', vs('netshort', [
         ['Shortest plan', price('netshort', 0), `No weekly plan; ${M} a month`],
-        ['Later episodes', 'May need coins, a plan, ads or VIP', `No coins; one ad before each from episode ${OURS.adFromEpisode}`],
+        ['Later episodes', 'May need coins, a plan, ads or VIP', `No coins. Without a plan, one ad before each from episode ${OURS.adFromEpisode}`],
       ], 'NetShort from its questions page and US App Store listing, read 23 Dec 2026. Ours planned.')),
     ],
     notRight: ['You like NetShort’s mix of original and licensed shows in HD and it has what you want today.', 'Watching ads already unlocks your episodes there and you are content with that.'],
-    faq: [['Do you have a NetShort promo code?', 'No. We sell none and have no link with NetShort.'], ['Why does NetShort ask me to pay partway through?', 'Its questions page says many early episodes are free and later ones may need coins, a plan, ads or VIP.']],
+    faq: [['Is there a NetShort discount code or a free trial?', 'NetShort’s listing and questions page stated neither on 23 Dec 2026, though one may exist. Its questions page does say many early episodes are free, which lets you try a story before you pay. We sell no NetShort codes.'], ['Why does NetShort ask me to pay partway through?', 'Its questions page says many early episodes are free and later ones may need coins, a plan, ads or VIP.']],
   },
   { id: 'dramawave', art: 'seed', label: 'DramaWave promo code',
     title: 'DramaWave promo code: prices listed today',
@@ -123,13 +124,30 @@ const PROMO = [
     body: () => [
       sec('The monthly price is the one to notice', p(`A month of DramaWave VIP was listed at ${RIVALS.dramawave.plans[2][1]}. Our planned year is ${Y}, which is close to that single month.`, 'DramaWave says it brings fresh originals every week. Its listing and site told us nothing about codes, rewards or trials, so anything you read elsewhere about them did not come from what we checked.')),
       sec('Plans and purchase offers', listing('dramawave'), p('The listing names its one-time items only “Purchase offer”.')),
-      sec('Month for month', vs('DramaWave', [
+      sec('Month for month', vs('dramawave', [
         ['A month', RIVALS.dramawave.plans[2][1], M],
         ['A week', `From ${RIVALS.dramawave.plans[0][1]}`, 'No weekly plan'],
       ])),
     ],
     notRight: ['New originals every week is what keeps you watching. We are starting with six series in planning and have not promised a weekly drop.', 'You want something this month.'],
-    faq: [['Is there a DramaWave discount code on this page?', 'No. We do not sell or issue DramaWave codes and are not affiliated with DramaWave.'], ['How much is DramaWave VIP a month?', `Monthly VIP was listed at ${RIVALS.dramawave.plans[2][1]} in the US App Store on 23 Dec 2026. Your screen may show a different offer.`]],
+    faq: [['Is there a DramaWave discount code or a free trial?', 'We found neither stated for DramaWave on 23 Dec 2026, and cannot say there is none. Its listing says a subscription renews and can be cancelled in your account settings, so check the date before you start. We issue no DramaWave codes.'], ['How much is DramaWave VIP a month?', `Monthly VIP was listed at ${RIVALS.dramawave.plans[2][1]} in the US App Store on 23 Dec 2026. Your screen may show a different offer.`]],
+  },
+  { id: 'afroshorts', art: 'unicorn', label: 'AfroShorts promo code',
+    title: 'AfroShorts promo code: what is listed, and our price',
+    desc: 'No AfroShorts code here. Its listed Pro price matches our planned one, so see what differs: coins, ads and choosing the ending.',
+    h1: `AfroShorts lists ${price('afroshorts', 0)}. Ours costs the same, without coins.`,
+    answer: `We saw no AfroShorts promo code or free trial on its App Store or Google Play listings on 23 Dec 2026, which does not prove none exists. Pro was listed at ${price('afroshorts', 0)} or ${price('afroshorts', 1)}, the same as our planned price. Its listings say free content needs no account.`,
+    body: () => [
+      sec('Free first, before any code', p('The listings say free content is always available without an account. If you want to try AfroShorts without paying, that is the route it describes itself. We found no coupon, so we will not send you to a code site.')),
+      sec('Pro plans and coin packs', listing('afroshorts'), p('Coins and Pro are separate purchases. Read which one a screen is asking for before you tap.')),
+      sec('The same money, asked for differently', vs('afroshorts', [
+        ['Monthly price', RIVALS.afroshorts.plans[0][1], M],
+        ['Coins', 'Sold in packs', 'No coins'],
+        ['Choosing the ending', 'Not mentioned on what we read', 'You pick it'],
+      ]), p('Price is not a reason to choose either of us.')),
+    ],
+    notRight: ['You want a code for tonight. We have none, and K.E.T. is not open yet.', 'You mostly watch the free content. Keep doing that.', 'You want short work from many African creators, which AfroShorts gathers and we do not.'],
+    faq: [['Is there an AfroShorts discount code or a free trial?', 'Neither is stated on the App Store or Google Play listings we read on 23 Dec 2026, though one may exist. Free content is there without an account. We sell no AfroShorts codes.'], ['Do you have anything to do with AfroShorts?', 'No. We are not affiliated with AfroShorts and sell nothing of theirs.']],
   },
 ];
 
@@ -165,6 +183,24 @@ const CANCEL = [
     answer: 'NetShort VIP is cancelled in your phone’s store account. On iPhone go to Settings, your name, Subscriptions, NetShort, then cancel; its listing asks you to do that 24 hours before renewal. On Android use Google Play’s subscriptions page. Check the confirmation shows an end date.',
     own: ['Four weekly VIP prices are listed for NetShort, so before you cancel, note which one you are on. That helps if a later charge looks wrong and you need to ask the store about it.', 'NetShort’s agreement pages were closed to our automated reader, so we rely only on its App Store listing and questions page here. If you bought outside a store, check your NetShort account and receipt.', 'After cancelling, early episodes that are open to everyone should not depend on VIP. Later ones may ask for coins, ads or a plan again.'],
     faq: [['When should I cancel NetShort?', 'At least 24 hours before the renewal date, according to its listing.'], ['How do I know it worked?', 'The subscription shows an expiry date and no cancel button, or your store emails a confirmation.']] },
+  { id: 'mansa', after: `If the bill is why you are leaving, compare first: ${FULL} is coming soon at a planned ${Y} a year, with no coins.`, note: 'Premium renews; coin packs are bought once.', notRight: ['You use Mansa for its films and live TV. We plan neither.', 'You only ever bought coins. There is no subscription to cancel.', 'You need shows today. Ours are still being planned.'],
+    title: 'How to cancel Mansa Premium',
+    desc: 'Stop Mansa Premium renewing on iPhone or Android, and what Mansa’s own terms and payments page say about cancelling and coins.',
+    answer: 'Cancel Mansa Premium where you pay for it. Mansa’s terms say subscriptions renew unless cancelled and are managed through your platform provider, so use your iPhone’s Subscriptions list or Google Play. We found no cancel steps of Mansa’s own on its terms or payments page on 23 Dec 2026.',
+    own: ['Mansa’s payments page names three payment routes: Apple, Google Play, and Stripe on the web. Your receipt shows which one took your money. If it was the website, we could not confirm a cancel step there, so write to Mansa and keep a copy of what you send.', 'Cancelling Premium is separate from coins. Mansa’s terms say coin purchases are final and non-refundable unless the law requires otherwise.'],
+    faq: [['Where do I cancel if I paid on Mansa’s website?', 'Neither page we read gives the step. Check your Mansa account and your receipt, and contact Mansa if you cannot find it.'], ['Are coins refunded when I cancel Mansa?', 'Mansa’s terms say coin purchases are non-refundable except where the law requires.']] },
+  { id: 'dramawave', after: `One listed month of DramaWave VIP and one planned year of K.E.T. are close in price. ${FULL} is coming soon at ${M} a month or ${Y} a year.`, note: 'Two weekly prices and one monthly price are listed.', notRight: ['You only took a one-time purchase offer. Nothing is renewing.', 'You want a large library in many languages. DramaWave has that and we will not.', 'You want something to watch this week.'],
+    title: 'How to cancel DramaWave VIP',
+    desc: 'Stop DramaWave VIP renewing, weekly or monthly, on iPhone, Android or the web, before the next charge arrives.',
+    answer: 'DramaWave says its subscriptions renew automatically and can be managed or cancelled at any time in your account settings. On iPhone that is Settings, your name, then Subscriptions; on Android, Google Play’s subscriptions page. Cancel before the renewal date and look for an end date.',
+    own: [`Check first whether you are on a weekly plan or Monthly VIP. At ${RIVALS.dramawave.plans[2][1]}, a forgotten month is the costly one.`, 'The listing names no notice period. Do not cut it fine: cancel a day or more early and keep the store’s confirmation email.', 'DramaWave lists offline downloads. Do not assume saved episodes still play once the plan ends.'],
+    faq: [['Does deleting DramaWave cancel VIP?', 'No. Removing an app does not stop a subscription billed by your app store. Cancel it in the subscriptions list.'], ['How much notice does DramaWave need?', 'The listing we read on 23 Dec 2026 states none. Cancel before the renewal date your store shows.']] },
+  { id: 'afroshorts', after: `If you want to choose how a story ends, that is part of what ${FULL} is planned around. It is coming soon, at the same monthly price as Pro.`, note: 'Pro renews; coin packs are bought once.', notRight: ['You back African creators through AfroShorts and want to keep doing so.', 'You watch only the free content. There is nothing to cancel.', 'You are looking for a lower price. Ours is not lower.'],
+    title: 'How to cancel AfroShorts Pro',
+    desc: 'Stop AfroShorts Pro Monthly or Yearly renewing. Its listing says subscriptions go through Apple in-app purchase; Android steps too.',
+    answer: 'AfroShorts’ App Store listing says its subscription is bought through Apple in-app purchase, so on iPhone cancel it under Settings, your name, then Subscriptions. If Google takes your payment, use Google Play’s subscriptions page. The listing says free content needs no account, so cancelling need not end your watching.',
+    own: ['There are two plans to look for, Pro Monthly and Pro Yearly. A yearly one renews rarely and is easy to forget, so note the date your store shows.', 'The App Store listing links Apple’s standard licence agreement as its terms of use. We found no refund or cancel rules of AfroShorts’ own there.'],
+    faq: [['Will I lose my AfroShorts watchlist if I cancel?', 'Its listing says signing in saves your watchlist. It does not say what happens after a plan ends.'], ['Can I still watch AfroShorts after cancelling?', 'Its listing says free content is always available without an account.']] },
 ];
 
 const steps = (name) => `<div class="howto">
@@ -190,7 +226,7 @@ const ALTS = [
         ['Mansa', price('mansa', 0), 'Black stories, creator-led'],
         ['AfroShorts', price('afroshorts', 0), 'African stories, same price as ours'],
       ])),
-      sec('Us against ReelShort', vs('ReelShort', [
+      sec('Us against ReelShort', vs('reelshort', [
         ['Billing', 'Weekly, per its listing', 'Monthly or yearly only'],
         ['Stated weekly price', RIVALS.reelshort.plans[0][1], 'None'],
         ['Coins', 'Yes', 'No coins'],
@@ -211,7 +247,7 @@ const ALTS = [
         ['AfroShorts', 'Home of African short drama', `${price('afroshorts', 0)} or ${price('afroshorts', 1)}`],
         ['K.E.T.', 'African and African American leads; coming soon', `${PLANNED}`],
       ]), p('We name the other two because they exist today and serve the same wish. AfroShorts lists the same monthly and yearly price as our plan, so price is no reason to pick one over the other.')),
-      sec('Against DramaBox itself', vs('DramaBox', [
+      sec('Against DramaBox itself', vs('dramabox', [
         ['Coins', 'Its terms describe coins', 'No coins'],
         ['Weekly billing', 'Possible, per its terms', 'Never'],
         ['Promise about who leads', 'None found on what we read', 'Every planned series'],
@@ -226,13 +262,13 @@ const ALTS = [
     h1: `A Mansa alternative: ${Y} a year planned, against ${RIVALS.mansa.plans[1][1]} listed.`,
     answer: `Two Mansa alternatives for Black and African stories are AfroShorts, open today at ${price('afroshorts', 1)}, and ${OURS.name}, coming soon at a planned ${Y} a year with no coins. Mansa listed ${price('mansa', 1)} on 23 Dec 2026.`,
     body: () => [
-      sec('The yearly maths', vs('Mansa', [
+      sec('The yearly maths', vs('mansa', [
         ['A year, up front', RIVALS.mansa.plans[1][1], Y],
         ['Month by month', RIVALS.mansa.plans[0][1], M],
         ['Coins', 'Earned or bought', 'None'],
       ])),
       sec('If you want it today', p(`AfroShorts is the other choice to know. It lists ${price('afroshorts', 0)} or ${price('afroshorts', 1)}, has coin packs from ${RIVALS.afroshorts.packs[0][1]}, and says some content is open without an account.`, 'Mansa itself has things we do not plan: live TV and films it says are free, and rewards for comments and streaks. If those are what you enjoy, an alternative may not suit you.')),
-      sec('What we are planning instead', p(`Serial stories built to be followed to an ending you choose. ${ENDINGS} Each series is planned at ${OURS.episodes} episodes, with one ad before each from episode ${OURS.adFromEpisode}.`)),
+      sec('What we are planning instead', p(`Serial stories built to be followed to an ending you choose. ${ENDINGS} Each series is planned at ${OURS.episodes} episodes. Without a plan, one ad plays before each from episode ${OURS.adFromEpisode}; with a plan there are none.`)),
     ],
     notRight: ['You watch Mansa for creators you already follow.', 'You want free films and live TV, which Mansa says it has.', 'You would rather not watch anything made with AI.'],
     faq: [['Is there something like Mansa that costs less a year?', `AfroShorts listed ${price('afroshorts', 1)} and K.E.T. is planned at ${Y}. Only AfroShorts is open today.`], ['Does Mansa have a monthly plan?', `Yes, listed at ${price('mansa', 0)} on 23 Dec 2026.`]],
@@ -250,13 +286,101 @@ const ALTS = [
         ['K.E.T.', `${M} planned`, 'Not yet'],
       ])),
       sec('What changes if you leave GoodShort', p('You give up its check-in points and whatever you are part way through. You may gain a bill that arrives once a month instead of every seven days, which is easier to notice and to stop.', 'Before moving, cancel the GoodShort renewal; our page on that has the steps. Then pick by the stories, not only the price.'), p('<a href="/compare/cancel-goodshort/">How to cancel GoodShort</a>')),
-      sec('Against GoodShort', vs('GoodShort', [
+      sec('Against GoodShort', vs('goodshort', [
         ['Weekly price', `From ${RIVALS.goodshort.plans[0][1]}`, 'No weekly plan'],
         ['Coins', `Packs up to ${RIVALS.goodshort.packs[4][1]}`, 'No coins'],
       ])),
     ],
     notRight: ['A week at a time suits your budget better than a month.', 'You already pay GoodShort nothing because check-ins cover you.'],
     faq: [['Is there a GoodShort alternative billed monthly?', 'Mansa, AfroShorts and DramaWave listed monthly plans on 23 Dec 2026. K.E.T. plans one.'], ['Should I cancel GoodShort first?', 'Yes, if you are moving, so the weekly renewal does not keep charging.']],
+  },
+  { id: 'shortmax', art: 'unicorn', label: 'ShortMax alternatives',
+    title: 'ShortMax alternatives: apps like ShortMax by story',
+    desc: 'Apps like ShortMax by the stories each says it carries, with listed prices on 23 Dec 2026, and a planned one with Black and African leads.',
+    h1: 'A ShortMax alternative with African and African American leads, planned.',
+    answer: `Apps like ShortMax include DramaBox, ReelShort, NetShort and DramaWave. For Black and African stories, look at Mansa and AfroShorts, open today. ${FULL} is coming soon with African and African American leads, planned at ${M} a month rather than by the week.`,
+    body: () => [
+      sec('Start with the stories you want', table(`Lowest listed plan as ${LISTED}.`, ['App', 'What its listing says about stories', 'Lowest plan'], [
+        ['ShortMax', 'American, Korean, Chinese and Japanese series; says 50,000+ titles', price('shortmax', 0)],
+        ['DramaWave', 'Says 30,000+ dramas in 18 languages', price('dramawave', 0)],
+        ['NetShort', 'Romance, revenge, werewolf, fantasy and mystery', price('netshort', 0)],
+        ['Mansa', 'Black stories, creator-led', price('mansa', 0)],
+        ['AfroShorts', 'African short dramas and series', price('afroshorts', 0)],
+      ])),
+      sec('Where we differ from ShortMax', vs('shortmax', [
+        ['Billing', 'Weekly Pass Pro', 'Monthly or yearly'],
+        ['Size', 'A very large library, by its count', 'Six series in planning'],
+        ['Offline and Picture-in-Picture', 'Listed', 'Not announced'],
+      ]), p('The middle row is the honest one. ShortMax is huge and open. We are small and not open yet, and what we are building around is who leads the story.')),
+    ],
+    notRight: ['You want an endless library tonight.', 'You watch offline or in a floating window, which ShortMax lists and we have not announced.', 'Korean, Chinese or Japanese series are what you come for.'],
+    faq: [['What apps are similar to ShortMax?', 'DramaBox, ReelShort, NetShort and DramaWave also sell short upright dramas. Mansa and AfroShorts focus on Black and African stories.'], ['Is there a ShortMax alternative with no weekly pass?', 'Mansa, AfroShorts and DramaWave listed monthly plans on 23 Dec 2026. K.E.T. plans monthly and yearly only, and is not open yet.']],
+  },
+  { id: 'netshort', art: 'lagos', label: 'NetShort alternatives',
+    title: 'NetShort alternatives: what you can watch before paying',
+    desc: 'Apps like NetShort, and what each says you can watch without paying. Prices as listed on 23 Dec 2026, with one planned service.',
+    h1: 'A NetShort alternative: know what is free before you start.',
+    answer: `If NetShort’s paywall mid-story is the problem, compare what each app says is free. NetShort says many early episodes are, Mansa says every series starts free, and AfroShorts offers free content without an account. ${FULL}, coming soon, plans six free episodes per series.`,
+    body: () => [
+      sec('What each says you get without paying', table('From listings and questions pages read on 23 Dec 2026.', ['App', 'Without paying', 'Lowest plan'], [
+        ['NetShort', 'Many early episodes; later ones may need coins, a plan, ads or VIP', price('netshort', 0)],
+        ['Mansa', 'Every series starts free', price('mansa', 0)],
+        ['AfroShorts', 'Free content without an account', price('afroshorts', 0)],
+        ['GoodShort', 'Check-in points that extend VIP', price('goodshort', 0)],
+        [`${OURS.name}, planned`, `Episodes 1 to ${OURS.adFromEpisode - 1} with no ads, then one ad before each`, `${M} a month`],
+      ])),
+      sec('Us against NetShort', vs('netshort', [
+        ['Later episodes without a plan', 'Coins, ads or VIP, its page says', 'Free with one ad before each'],
+        ['Billing', 'Weekly VIP', 'Monthly or yearly'],
+        ['Coins', 'Named on its questions page', 'No coins'],
+      ]), p(ENDINGS)),
+      sec('If you stop where the free episodes stop', p('Nothing says you have to pay anyone. Watching only what is open on several apps costs your time and nothing else.')),
+    ],
+    notRight: ['You love NetShort’s werewolf and fantasy stories. Ours are family, faith, romance, money, mystery and inheritance dramas.', 'You want offline downloads, which NetShort lists for supported content.', 'You need something open today.'],
+    faq: [['Which short drama apps let you watch free?', 'On 23 Dec 2026, NetShort described free early episodes, Mansa a free start to every series and AfroShorts free content without an account. Each sets its own limits.'], ['Will K.E.T. be free to watch?', 'Partly, as planned: the first six episodes of every series with no ads. Without a plan, one ad plays before each episode after that, and an ending is $0.99.']],
+  },
+  { id: 'dramawave', art: 'heir', label: 'DramaWave alternatives',
+    title: 'DramaWave alternatives with a smaller monthly bill',
+    desc: `DramaWave listed ${price('dramawave', 2)} for Monthly VIP. See other apps that list a monthly plan, and one planned at ${M}.`,
+    h1: `A DramaWave alternative: ${M} a month planned, against ${RIVALS.dramawave.plans[2][1]} listed.`,
+    answer: `Among the apps we read, Mansa and AfroShorts also list monthly plans, at ${price('mansa', 0)} and ${price('afroshorts', 0)}. DramaWave listed ${price('dramawave', 2)} on 23 Dec 2026. ${FULL} is coming soon, planned at ${M} a month or ${Y} a year, with no coins.`,
+    body: () => [
+      sec('Apps that list a price for a month', table(`Figures as ${LISTED}.`, ['App', 'A month', 'A year'], [
+        ['DramaWave', RIVALS.dramawave.plans[2][1], 'None listed'],
+        ['Mansa', RIVALS.mansa.plans[0][1], RIVALS.mansa.plans[1][1]],
+        ['AfroShorts', RIVALS.afroshorts.plans[0][1], RIVALS.afroshorts.plans[1][1]],
+        [`${OURS.name}, planned`, M, Y],
+      ]), p('ReelShort, DramaBox, GoodShort, ShortMax and NetShort listed weekly plans or showed no period, so they are not in this table.')),
+      sec('One month against one year', p(`${RIVALS.dramawave.plans[2][1]} is the listed price of a DramaWave month. Our planned year is ${Y}. That compares two price tags, not two libraries: DramaWave says it has more than 30,000 dramas, and we have six series in planning.`)),
+      sec('Us against DramaWave', vs('dramawave', [
+        ['A month', RIVALS.dramawave.plans[2][1], M],
+        ['Weekly billing', 'Yes, listed', 'No weekly plan'],
+        ['Offline viewing', 'Yes, per its listing', 'Not announced'],
+      ])),
+    ],
+    notRight: ['You download episodes to watch offline.', 'You want subtitles in Spanish, French, German, Japanese or Korean, which DramaWave lists.', 'You like comments on screen while you watch.'],
+    faq: [['Which short drama apps bill monthly?', 'On 23 Dec 2026 we saw monthly plans listed by DramaWave, Mansa and AfroShorts. K.E.T. plans one too.'], ['Can I use a DramaWave alternative from K.E.T. today?', 'No. K.E.T. is coming soon to the App Store and Google Play. DramaWave is open now.']],
+  },
+  { id: 'afroshorts', art: 'seed', label: 'AfroShorts alternatives',
+    title: 'AfroShorts alternatives: more African short dramas',
+    desc: 'AfroShorts and K.E.T. share a price. See how coins, plans and endings differ, and where else Black and African short dramas are.',
+    h1: 'An AfroShorts alternative without coins, where you pick the ending.',
+    answer: `For African and Black short dramas besides AfroShorts, look at Mansa, open now, and ${FULL}, coming soon. K.E.T. plans the same monthly price as AfroShorts, so price is no reason to switch. What differs is no coins, a plan with no ads, and choosing the ending.`,
+    body: () => [
+      sec('Besides AfroShorts', table('As read on 23 Dec 2026.', ['Service', 'What it centers', 'A month', 'Open now'], [
+        ['AfroShorts', 'African originals and licensed titles, plus links elsewhere', RIVALS.afroshorts.plans[0][1], 'Yes'],
+        ['Mansa', 'Black stories, creator-led, with films and live TV', RIVALS.mansa.plans[0][1], 'Yes'],
+        [OURS.name, 'Serial dramas with African and African American leads', `${M} planned`, 'Coming soon'],
+      ])),
+      sec('Same price, different deal', vs('afroshorts', [
+        ['A year', RIVALS.afroshorts.plans[1][1], Y],
+        ['Coins', 'Sold in packs', 'No coins'],
+        ['Choosing how it ends', 'Not mentioned on what we read', 'You pick the ending'],
+      ]), p(ENDINGS)),
+      sec('What AfroShorts does that we do not plan', p('AfroShorts also gathers African short work from around the web and links you to the source, and lets you follow creators. If finding new African voices is the point for you, stay with it, or use both.')),
+    ],
+    notRight: ['You want work from many independent African creators. Ours is a small set of series made with AI.', 'You want something to watch today.', 'You would rather not watch anything made with AI.'],
+    faq: [['Is there an app like AfroShorts?', 'Mansa carries Black stories and is open now. K.E.T. is planned around African and African American leads and is coming soon.'], ['Is K.E.T. cheaper than AfroShorts?', `No. AfroShorts listed, and K.E.T. plans, ${M} a month and ${Y} a year.`]],
   },
 ];
 
@@ -289,7 +413,7 @@ ${sec('Subscriptions and packs', table(`As ${LISTED}. “Not stated” means the
         ['K.E.T. (planned)', `${M} a month, ${Y} a year`, `No coins. ${ENDINGS}`],
       ]))}
 ${sec('How to read the table', p('A weekly price looks small and adds up four or five times a month. A “membership” with no period could be any length, so check before you pay. Coin totals are the hardest to judge, because no listing we read says what finishing a story takes.', 'So we do not say which app costs least to finish a series. Nobody we checked publishes enough to know.'))}
-${sec('Our side of it', p(`${OURS.name} plans ${OURS.episodes} episodes a series without coins, one ad before each from episode ${OURS.adFromEpisode}, and no weekly plan. ${ENDINGS}`, 'The other eight are open today. We are not.'))}
+${sec('Our side of it', p(`${OURS.name} plans ${OURS.episodes} episodes a series without coins, a plan that gets every episode and every ending with no ads, one ad before each from episode ${OURS.adFromEpisode} for people without a plan, and no weekly plan. ${ENDINGS}`, 'The other eight are open today. We are not.'))}
 ${notRightBlock(['You want something to play this evening: the other apps in this table are already open.', 'You want the lowest monthly figure and nothing else: AfroShorts already matches ours.'])}
 ${faqBlock(faq)}
 <section class="sources"><h2>Where this comes from</h2><ul>${ids.map((id) => `<li><a href="${RIVALS[id].price.url}" rel="noopener">${RIVALS[id].name} on the US App Store</a>, checked ${day(RIVALS[id].price.checked)}</li>`).join('')}</ul>

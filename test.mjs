@@ -190,3 +190,28 @@ test('once a domain is set, the workers.dev address sends every path to it', asy
   assert.match(wranglerConfig({ ...LIVE, REDIRECT_TO: 'https://kerseta.test' }), /"run_worker_first": true/);
   assert.doesNotMatch(wranglerConfig(PRIVATE), /"main"/);
 });
+
+test('every promo page asks about a "discount code" and a "free trial" in a heading or question', () => {
+  for (const words of ['discount code', 'free trial']) {
+    red(run({ page: PROMO, edit: (h) => h.replace(/<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g, (all, n, a, text) => `<h${n}${a}>${text.replace(new RegExp(words, 'gi'), 'offer')}</h${n}>`) }), new RegExp(`no heading or question says "${words}"`));
+  }
+});
+
+test('every rival has a promo page, a cancel page and an alternatives page', () => {
+  const paths = new Set(render(PRIVATE).map((p) => p.path));
+  const missing = Object.keys(data.RIVALS).flatMap((id) => [`${id}-promo-code`, `cancel-${id}`, `${id}-alternatives`]).filter((slug) => !paths.has(`/compare/${slug}/`));
+  assert.deepEqual(missing, []);
+});
+
+test('what a plan gets you is said wherever a reader decides', () => {
+  const pages = render(PRIVATE);
+  const files = extraFiles(pages, PRIVATE);
+  const said = /every episode and (every )?ending, with no ads|every episode and every ending with no ads/i;
+  for (const path of ['/', '/how-it-works/', '/questions/', '/compare/short-drama-app-prices/']) {
+    assert.match(pages.find((p) => p.path === path).html, said, path);
+  }
+  for (const name of ['llms.txt', 'llms-full.txt']) assert.match(files[name], said, name);
+  const without = pages.filter((p) => /-(promo-code|alternatives)\/$/.test(p.path) && !p.html.includes('What a plan gets you')).map((p) => p.path);
+  assert.deepEqual(without, []);
+  assert.match(pages.find((p) => p.path === '/').html, /What a plan gets you/);
+});

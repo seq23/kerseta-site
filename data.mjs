@@ -25,6 +25,7 @@ const listing = (id) => ({ url: `https://apps.apple.com/us/app/id${id}`, checked
 export const RIVALS = {
   reelshort: {
     name: 'ReelShort',
+    gets: 'All of its mini series while you subscribe, its listing says',
     price: listing('1636235979'),
     plans: [['Weekly Subscription', '$22.99', 'a week'], ['“Subscription”', '$19.99', ''], ['“Subscription”', '$24.99', '']],
     packs: [['One-time purchases (contents not stated)', '$4.99, $6.99, $9.99, $19.99', '']],
@@ -32,6 +33,7 @@ export const RIVALS = {
   },
   dramabox: {
     name: 'DramaBox',
+    gets: 'Ad-free viewing, its listing says',
     price: listing('6445905219'),
     plans: [['“Membership”', '$5.99', ''], ['“Membership”', '$17.99', ''], ['“Membership”', '$19.99', '']],
     packs: [['“Special offer”', '$4.99, $9.99, $19.99', '']],
@@ -39,6 +41,7 @@ export const RIVALS = {
   },
   mansa: {
     name: 'Mansa',
+    gets: 'Not spelled out on what we read',
     price: listing('1628630083'),
     plans: [['Mansa Premium (Monthly)', '$6.99', 'a month'], ['Mansa Premium (Yearly)', '$59.99', 'a year']],
     packs: [['200 coins', '$1.99', ''], ['420 coins', '$3.99', ''], ['660 coins', '$5.99', ''], ['920 coins', '$7.99', '']],
@@ -47,6 +50,7 @@ export const RIVALS = {
   },
   goodshort: {
     name: 'GoodShort',
+    gets: 'VIP; the perks are not spelled out on what we read',
     price: listing('6448176203'),
     plans: [['Weekly', '$5.99', 'a week'], ['Weekly', '$9.99', 'a week'], ['Weekly', '$19.99', 'a week']],
     packs: [['500 coins', '$4.99', ''], ['1000 coins', '$9.99', ''], ['1500 coins', '$14.99', ''], ['2000 coins', '$19.99', ''], ['2500 coins', '$24.99', '']],
@@ -55,12 +59,14 @@ export const RIVALS = {
   },
   shortmax: {
     name: 'ShortMax',
+    gets: 'Not spelled out on what we read',
     price: listing('6464002625'),
     plans: [['Weekly Pass Pro', '$9.99', 'a week'], ['Weekly Pass Pro', '$19.99', 'a week']],
     packs: [['One-time buys', '$3.49, $4.99, $9.99, $14.99, $19.99, $24.99', '']],
   },
   netshort: {
     name: 'NetShort',
+    gets: 'No ads where available, HD and more episodes in selected series, its listing says',
     price: listing('6504849169'),
     plans: [['Weekly VIP', '$5.99', 'a week'], ['Weekly VIP', '$19.99', 'a week'], ['Weekly VIP', '$24.99', 'a week'], ['Weekly VIP', '$29.99', 'a week']],
     packs: [['One-time purchases', '$6.99, $9.99, $14.99', '']],
@@ -68,15 +74,18 @@ export const RIVALS = {
   },
   dramawave: {
     name: 'DramaWave',
+    gets: '“Exclusive content”, in its listing’s words',
     price: listing('6670430706'),
     plans: [['Weekly', '$7.99', 'a week'], ['Weekly', '$19.99', 'a week'], ['Monthly VIP', '$36.99', 'a month']],
     packs: [['“Purchase offer”', '$6.99, $9.99, $19.99', '']],
   },
   afroshorts: {
     name: 'AfroShorts',
+    gets: '“Premium content”, in its listing’s words',
     price: listing('6749025435'),
     plans: [['Pro Monthly', '$4.99', 'a month'], ['Pro Yearly', '$39.99', 'a year']],
     packs: [['100 coins', '$0.99', ''], ['500 coins', '$3.99', ''], ['1500 coins', '$9.99', '']],
+    play: { label: 'AfroShorts on Google Play', url: 'https://play.google.com/store/apps/details?id=com.iamwille.afroshorts', checked: '2026-12-23' },
   },
 };
 

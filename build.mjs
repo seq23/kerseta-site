@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, readFileSync, rmSync, cpSync } from 'node:fs'
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as data from './data.mjs';
-import { layout, FULL, SOON, PLANNED } from './src/templates.mjs';
+import { layout, FULL, SOON, PLANNED, WITHOUT_PLAN, WITH_PLAN } from './src/templates.mjs';
 import { homePage, seriesPages, SCENE } from './src/pages-home.mjs';
 import { sitePages, contactLine } from './src/pages-site.mjs';
 import { rivalPages } from './src/pages-rivals.mjs';
@@ -40,7 +40,7 @@ const rivalOf = (path) => Object.keys(data.RIVALS).find((id) => new RegExp(`^/co
 export function extraFiles(pages, config) {
   const listed = pages.filter((p) => p.path !== '/404.html');
   const titleOf = (p) => toText(/<title>([\s\S]*?)<\/title>/.exec(p.html)[1]);
-  const about = `> ${FULL}, ${data.OURS.tagline}: vertical dramas with African and African American leads, in planning and made with AI. Not out yet. ${SOON}. The ${PLANNED} is a plan and may change.`;
+  const about = `> ${FULL}, ${data.OURS.tagline}: vertical dramas with African and African American leads, in planning and made with AI. Not out yet. ${SOON}. The ${PLANNED} is a plan and may change. Planned: without a plan, ${WITHOUT_PLAN}; a plan is ${WITH_PLAN}.`;
   return {
     'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `<url><loc>${config.SITE_URL}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`,
     // Crawling is never blocked: while private, each page says noindex itself.

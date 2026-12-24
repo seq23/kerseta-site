@@ -1,6 +1,6 @@
 // Price and how it works, about, questions, privacy, terms, contact, and the 404.
 import { OURS, SHOWS } from '../data.mjs';
-import { esc, FULL, SOON, PLANNED, ENDINGS, faqBlock, table } from './templates.mjs';
+import { esc, FULL, SOON, PLANNED, ENDINGS, WITHOUT_PLAN, WITH_PLAN, faqBlock, table } from './templates.mjs';
 
 const seriesList = () => `<ul class="plain">${SHOWS.map((s) => `<li><a href="/series/${s.slug}/">${s.title}</a>: ${s.hook}</li>`).join('')}</ul>`;
 
@@ -9,7 +9,8 @@ const QUESTIONS = [
   ['When does it open?', 'We have not announced a date.'],
   ['What will it cost?', `${OURS.monthly} a month or ${OURS.yearly} a year, as planned. There is no weekly plan. Prices may change before the apps open.`],
   ['Will there be coins?', 'No coins are planned.'],
-  ['Are there ads?', `As planned, one ad plays before each episode from episode ${OURS.adFromEpisode}.`],
+  ['Are there ads?', `As planned, not with a plan. Without one, ${WITHOUT_PLAN}.`],
+  [`What do I get for ${OURS.monthly} a month?`, `As planned, ${WITH_PLAN}. ${OURS.yearly} a year gets you the same. Without a plan, ${WITHOUT_PLAN}, and an ending is ${OURS.ending}.`],
   ['How do the endings work?', `You pick. ${ENDINGS}`],
   ['Is it made with AI?', 'Yes. The series will be made with AI. The people in the pictures are not real and the stories are fiction.'],
   ['What can I watch first?', `Six series are in planning, with African and African American leads: ${SHOWS.map((s) => s.title).join(', ')}.`],
@@ -25,21 +26,21 @@ export const sitePages = () => [
     crumbs: [['Price and how it works', '/how-it-works/']],
     main: `<section class="lead"><p class="soonline">${SOON}</p>
 <h1>What K.E.T. will cost, and how it works</h1>
-<p class="answer">${FULL} is planned at ${OURS.monthly} a month or ${OURS.yearly} a year. There are no coins and no weekly plan. Ads play before episodes from episode ${OURS.adFromEpisode}. You pick each series’ ending. ${ENDINGS} The apps are not out yet.</p></section>
+<p class="answer">${FULL} is planned at ${OURS.monthly} a month or ${OURS.yearly} a year. There are no coins and no weekly plan. A plan has no ads. Without one, ads play before episodes from episode ${OURS.adFromEpisode}. You pick each series’ ending. ${ENDINGS} The apps are not out yet.</p></section>
 <section><h2>The planned price</h2>
 ${table('Planned, and may change before the apps open.', ['What', 'Planned'], [
     ['Monthly plan', `${OURS.monthly} a month`],
     ['Yearly plan', `${OURS.yearly} a year`],
     ['Weekly plan', 'None'],
     ['Coins', 'None'],
-    ['An ending without a plan', OURS.ending],
-    ['Endings with a plan', 'Included'],
+    ['Without a plan', `Episodes 1 to ${OURS.adFromEpisode - 1} free with no ads; from episode ${OURS.adFromEpisode} free with one ad before each; an ending is ${OURS.ending}`],
+    ['With a plan', WITH_PLAN[0].toUpperCase() + WITH_PLAN.slice(1)],
   ])}
 </section>
 <section><h2>Watching a series</h2>
 <ol class="steps">
 <li>Pick one of the series. Each one is planned with ${OURS.episodes} episodes, watched on your phone, upright.</li>
-<li>Watch the first six episodes. From episode ${OURS.adFromEpisode}, one ad plays before each episode.</li>
+<li>Watch the first six episodes free with no ads. From episode ${OURS.adFromEpisode} they are still free without a plan, with one ad before each. With a plan there are no ads.</li>
 <li>Pick your ending. ${ENDINGS}</li>
 </ol>
 <p>So all ${OURS.episodes} episodes are planned without coins. ${ENDINGS}</p></section>

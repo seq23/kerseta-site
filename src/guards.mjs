@@ -129,6 +129,8 @@ export function check({ pages, files, config, data, today = new Date() }) {
     if (!/<h1>[^<]+<\/h1>/.test(first)) bad.push(`${p.path}: no headline on the first screen`);
     if (!t.includes('Coming soon')) bad.push(`${p.path}: "Coming soon" is not on the first screen`);
     if (!t.includes(`We don't sell ${n} codes. ${FULL_NAME} is not affiliated with ${n}.`)) bad.push(`${p.path}: the no-codes, not-affiliated line is missing from the first screen`);
+    const asked = [...p.html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)].map((m) => unescape(toText(m[1])).toLowerCase());
+    for (const words of ['discount code', 'free trial']) if (!asked.some((h) => h.includes(words))) bad.push(`${p.path}: no heading or question says "${words}"`);
   }
   for (const p of pages.filter((x) => x.kind.startsWith('rival'))) {
     if (!p.html.includes('When we are not the right choice')) bad.push(`${p.path}: no "when we are not the right choice"`);

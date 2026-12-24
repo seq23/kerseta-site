@@ -8,6 +8,10 @@ export const PLANNED = `planned ${OURS.monthly} a month or ${OURS.yearly} a year
 // The sentence that travels with every "20 episodes" claim: the endings cost extra.
 export const ENDINGS = `Three endings are planned, ${OURS.ending} each, or included in a plan.`;
 
+export const WITHOUT_PLAN = `episodes 1 to ${OURS.adFromEpisode - 1} of every series are free with no ads, and from episode ${OURS.adFromEpisode} they are free with one ad before each`;
+export const WITH_PLAN = 'every episode and every ending, with no ads';
+export const PLAN_GETS = 'Every episode and ending, no ads (planned)';
+
 export const day = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);
   return `${d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`;

@@ -1,6 +1,6 @@
 // Home (the approved second home page, renamed) and the six series pages.
 import { OURS, SHOWS, RIVALS } from '../data.mjs';
-import { esc, FULL, SOON, PLANNED, ENDINGS, art, mark, names, table, footLinks, day } from './templates.mjs';
+import { esc, FULL, SOON, PLANNED, ENDINGS, art, mark, names, table, footLinks, day, WITHOUT_PLAN, WITH_PLAN, PLAN_GETS } from './templates.mjs';
 
 const HERO = ['lagos', 'seed', 'crown'].map((id) => SHOWS.find((s) => s.id === id));
 
@@ -32,17 +32,19 @@ function why() {
     ['Price', `${OURS.monthly} a month or ${OURS.yearly} a year, planned`, `Mansa ${listed('mansa', 0)} or ${listed('mansa', 1)}. DramaWave monthly VIP ${listed('dramawave', 2)}. AfroShorts ${listed('afroshorts', 0)} or ${listed('afroshorts', 1)}.`],
     ['Weekly plan', 'None planned', `ReelShort ${listed('reelshort', 0)}. GoodShort from ${listed('goodshort', 0)}. ShortMax from ${listed('shortmax', 0)}. NetShort from ${listed('netshort', 0)}.`],
     ['Coins', 'None planned', 'ReelShort, DramaBox, Mansa, GoodShort and NetShort all mention coins in their own listings or terms.'],
+    ['What a plan gets you', PLAN_GETS, 'ReelShort: all of its mini series. DramaBox: ad-free viewing. NetShort: no ads where available. Each from its own listing.'],
   ];
   return `<section class="why" aria-labelledby="h-why">
   <h2 id="h-why">Why K.E.T. beats the others</h2>
   <ul class="wins">
+    <li><b>A plan has no ads.</b> As planned, a plan is ${WITH_PLAN}. Without one, ${WITHOUT_PLAN}.</li>
     <li><b>No coins.</b></li>
     <li><b>No weekly plan.</b></li>
     <li><b>${OURS.monthly} a month, planned.</b> Lower than the monthly plans of Mansa (${listed('mansa', 0)}) and DramaWave (${listed('dramawave', 2)}), and less than one week of ReelShort (${listed('reelshort', 0)}), GoodShort or NetShort (from ${listed('goodshort', 0)}) or ShortMax (from ${listed('shortmax', 0)}), as listed in the US App Store on ${READ}.</li>
   </ul>
-  <p class="answer">${FULL} plans vertical dramas with African and African American leads. It is not out yet, so these are plans. AfroShorts lists the same price as ours, ${listed('afroshorts', 0)} or ${listed('afroshorts', 1)}, in the US App Store on ${READ}. So our price does not beat everyone.</p>
+  <p class="answer">${FULL} plans vertical dramas with African and African American leads. It is not out yet, so these are plans. A plan has no ads. AfroShorts listed the same price as ours in the US App Store on ${READ}.</p>
   ${table(`On price and terms, as planned. Their figures were listed in the US App Store on ${READ}.`, ['What you pay for', 'K.E.T. (planned)', 'Listed by others'], rows)}
-  <p class="eps">All ${OURS.episodes} episodes of a series are planned without coins, with one ad before each from episode ${OURS.adFromEpisode}. ${ENDINGS}</p>
+  <p class="eps">All ${OURS.episodes} episodes of a series are planned without coins. Without a plan, ${WITHOUT_PLAN}. With a plan there are no ads. ${ENDINGS}</p>
   <p class="more-link"><a href="/compare/short-drama-app-prices/">See every app’s listed price, with links</a></p>
   <p class="fineprint">The other apps are open today and have catalogues. K.E.T. has six series in planning. Names belong to their owners. ${OURS.name} has no link with them.</p>
 </section>`;
@@ -87,7 +89,7 @@ ${SCENE.map((f, i) => `    <figure class="shot k${i + 1}${i ? '' : ' on'}" data-
 <section class="diff" aria-labelledby="h-diff">
   <h2 id="h-diff" class="vh">How watching is planned to work</h2>
   <div class="p p1"><h3>All ${OURS.episodes} episodes. <em>No coins.</em></h3>
-    <p>When the apps open, you’ll watch all ${OURS.episodes} episodes without buying coins. From episode ${OURS.adFromEpisode}, one ad plays first. ${ENDINGS}</p></div>
+    <p>When the apps open, you’ll watch all ${OURS.episodes} episodes without buying coins. From episode ${OURS.adFromEpisode}, one ad plays first, and a plan takes the ads away. ${ENDINGS}</p></div>
   <div class="p p2"><h3>You pick the ending.</h3><p>You choose which way the story goes.</p></div>
   <div class="p p3"><h3>Lagos. Houston. Mississippi. Detroit.</h3><p>African and African American leads, in stories that cross countries and generations.</p></div>
 </section>`;
@@ -151,7 +153,7 @@ export const seriesPages = () => SHOWS.map((s) => ({
 <section class="terms">
   <h2>How watching is planned to work</h2>
   <ul>
-    <li>${OURS.episodes} episodes a series, without buying coins. One ad plays before each from episode ${OURS.adFromEpisode}.</li>
+    <li>${OURS.episodes} episodes a series, without buying coins. Without a plan, one ad plays before each from episode ${OURS.adFromEpisode}; with a plan there are no ads.</li>
     <li>You pick the ending. ${ENDINGS}</li>
     <li>${OURS.monthly} a month or ${OURS.yearly} a year. No weekly plan.</li>
     <li>${SOON}. Made with AI; the people are not real and the story is fiction.</li>

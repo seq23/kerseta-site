@@ -38,7 +38,7 @@ const measure = () => {
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const el = n.parentElement, words = n.textContent.trim();
-    if (!words || el.closest('dialog:not([open]),script,style,[aria-hidden="true"],caption.sr,.sr') || !el.checkVisibility({ visibilityProperty: true })) continue;
+    if (!words || el.closest('dialog:not([open]),script,style,[aria-hidden="true"],.vh,.skip') || !el.checkVisibility({ visibilityProperty: true })) continue;
     const range = document.createRange(); range.selectNodeContents(n);
     for (const r of range.getClientRects()) {
       if (r.width < 2 || swipes(el)) continue;
@@ -69,10 +69,38 @@ const measure = () => {
   return [...new Set(out)];
 };
 
+// Runs in the page, on phones: every visible word (drawn lettering too) and every coloured side bar stays
+// MARGIN px inside both screen edges. Pictures may run edge to edge. Swipe rails run off the side on purpose.
+const MARGIN = 16;
+const margins = (MARGIN) => {
+  const out = new Set();
+  const W = document.documentElement.clientWidth;
+  const swipes = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
+  const seen = (el) => !el.closest('dialog:not([open]),script,style,.vh,.skip') && el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !swipes(el);
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const el = n.parentElement, words = n.textContent.trim();
+    if (!words || !seen(el)) continue;
+    const range = document.createRange(); range.selectNodeContents(n);
+    for (const r of range.getClientRects()) {
+      if (r.width < 2) continue;
+      const left = Math.round(r.left), right = Math.round(W - r.right);
+      if (left < MARGIN || right < MARGIN) { out.add(`text within ${MARGIN}px of the screen edge: "${words.slice(0, 30)}" (left ${left}, right ${right})`); break; }
+    }
+  }
+  for (const el of document.querySelectorAll('body *')) {
+    const s = getComputedStyle(el);
+    if (parseFloat(s.borderLeftWidth) < 3 || s.borderLeftStyle === 'none' || !seen(el)) continue;
+    const left = Math.round(el.getBoundingClientRect().left);
+    if (el.getBoundingClientRect().width > 40 && left < MARGIN) out.add(`side bar within ${MARGIN}px of the screen edge: "${el.textContent.trim().slice(0, 30)}" (left ${left})`);
+  }
+  return [...out];
+};
+
 // Runs in the page: no words under a button or link, and no two of those on top of each other.
 const overlaps = () => {
   const scope = document.querySelector('dialog[open]') || document.body;
-  const shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('dialog:not([open]),.sr,.vh,.skip');
+  const shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('dialog:not([open]),.vh,.skip');
   // The part of a box a reader can actually see (scrolled or cut-away parts do not count).
   const clip = (rect, el) => {
     let { left, top, right, bottom } = rect;
@@ -104,6 +132,8 @@ const overlaps = () => {
   return [...out];
 };
 // Every font size doubled, as a phone's largest text setting does it. The big wordmark and the show titles are drawn lettering, left as they are.
+// Doubled text may re-flow anything, but no words may leave the screen.
+const LOST = /^(text off the screen|text cut off|scrolls sideways)/;
 const doubleText = () => {
   const els = [...document.querySelectorAll('body *')].filter((e) => !e.closest('.names .big, .mark, svg'));
   const sizes = els.map((e) => parseFloat(getComputedStyle(e).fontSize));
@@ -141,6 +171,7 @@ try {
         await page.waitForTimeout(100);
         for (const problem of await page.evaluate(measure)) note(where, problem);
         for (const problem of await page.evaluate(overlaps)) note(where, problem);
+        if (width < 500) for (const problem of await page.evaluate(margins, MARGIN)) note(where, problem);
         if (path.endsWith('-promo-code/') && width === 390) {
           const low = await page.evaluate(() => Object.entries({
             headline: document.querySelector('.first h1'),
@@ -179,8 +210,10 @@ try {
       const where = `/ @${width}x${height}${big ? ' 200% text' : ''}`;
       await page.goto(`${base}/`, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
+      if (width < 500 && !big) for (const problem of await page.evaluate(margins, MARGIN)) note(where, problem);
       if (big) await page.evaluate(doubleText);
       for (const problem of await page.evaluate(overlaps)) note(where, problem);
+      if (big) for (const problem of await page.evaluate(measure)) if (LOST.test(problem)) note(where, problem);
       await states(page, where);
       if (SHOTS && (big || height === 568)) {
         await page.evaluate(() => { scrollTo(0, 0); for (const s of ['.slide', '.shot']) document.querySelectorAll(s).forEach((e, j) => e.classList.toggle('on', j === 0)); document.querySelector('#stage').classList.remove('over'); });
@@ -196,6 +229,7 @@ try {
     await page.goto(base + path, { waitUntil: 'load' });
     await page.evaluate(doubleText);
     for (const problem of await page.evaluate(overlaps)) note(`${path} @320 200% text`, problem);
+    for (const problem of await page.evaluate(measure)) if (LOST.test(problem)) note(`${path} @320 200% text`, problem);
     await page.close();
   }
 
@@ -216,17 +250,17 @@ try {
     seen.add(at.key);
     if (!at.shown || !at.ring) { hidden++; note('/', `keyboard focus is invisible on ${at.key}`); }
   }
-  for (const want of ['#watch', 'heroPause', 'scenePlay', '/compare/', '/privacy/']) {
+  for (const want of ['watch', 'heroPause', 'scenePlay', '/compare/', '/privacy/']) {
     if (![...seen].some((k) => k === want || k.startsWith(want))) note('/', `keyboard never reaches ${want} (reached: ${[...seen].join(' | ')})`);
   }
   await page.goto(`${base}/`);
   await page.click('a.card[data-open="2"]');
-  if (!await page.evaluate(() => document.querySelector('#feed').open)) note('/', 'a series card does not open the reel');
+  if (!await page.evaluate(() => document.querySelector('#feed')?.open)) note('/', 'a series card does not open the reel');
   for (const problem of await page.evaluate(measure)) note('/ reel open', problem);
   for (const problem of await page.evaluate(overlaps)) note('/ reel open', problem);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, 'home-390-reel-open.png') });
   await page.keyboard.press('Escape');
-  if (await page.evaluate(() => document.querySelector('#feed').open)) note('/', 'Escape does not close the reel');
+  if (await page.evaluate(() => document.querySelector('#feed')?.open)) note('/', 'Escape does not close the reel');
 
   // Every link in every page answers.
   const links = new Set();
@@ -237,5 +271,6 @@ try {
   await browser.close();
   server.close();
 }
-console.log(bad.length ? [...new Set(bad)].slice(0, 80).join('\n') : 'no problems');
+const all = [...new Set(bad)];
+console.log(all.length ? all.slice(0, 80).join('\n') + (all.length > 80 ? `\n... and ${all.length - 80} more` : '') : 'no problems');
 process.exit(bad.length ? 1 : 0);
