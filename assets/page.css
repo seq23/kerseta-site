@@ -49,9 +49,10 @@ em{font-style:normal;color:var(--sig)}
 .m-heir i{font-family:League,Impact,sans-serif;text-transform:uppercase;font-size:calc(17*var(--u));letter-spacing:.06em;line-height:1;margin-top:.2em;color:#f2c14e}
 
 /* first screen */
-.hero{position:relative;height:100vh;height:100svh;min-height:540px;max-height:1100px;overflow:hidden;background:#000}
-.slides,.slide{position:absolute;inset:0}
-.slide{opacity:0;transition:opacity .9s;visibility:hidden}
+/* names, hook and "coming soon" sit in grid rows, never stacked by hand, so bigger text grows the hero instead of colliding */
+.hero{position:relative;display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(32px,1fr) auto auto;min-height:clamp(540px,100vh,1100px);min-height:clamp(540px,100svh,1100px);overflow:hidden;background:#000}
+.slides,.slide{grid-column:1;grid-row:1/-1;display:grid;grid-template-columns:100%;grid-template-rows:subgrid;min-width:0}
+.slide{position:relative;opacity:0;transition:opacity .9s;visibility:hidden}
 .slide.on{opacity:1;visibility:visible}
 .slide img{position:absolute;top:7%;left:0;width:100%;height:100%;object-fit:cover;object-position:32% 0;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
 .s-lagos img{transform-origin:30% 30%}.s-seed img{object-position:44% 0;transform-origin:50% 28%}.s-crown img{object-position:50% 0;transform-origin:50% 40%}
@@ -59,11 +60,11 @@ em{font-style:normal;color:var(--sig)}
 .move .slide.on img{animation:push 8s linear both}
 @keyframes push{from{transform:scale(1.01)}to{transform:scale(1.13)}}
 .hold .slide.on img,.hold .dot.on i::after{animation-play-state:paused!important}
-.hero .names{position:absolute;z-index:3;top:max(16px,env(safe-area-inset-top));left:var(--pad);width:calc(100% - 2*var(--pad))}
-.say{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(142px,18svh,150px);container-type:inline-size}
+.hero .names{grid-column:1;grid-row:1;position:relative;z-index:3;margin:max(16px,env(safe-area-inset-top)) var(--pad) 0;min-width:0}
+.say{grid-column:1;grid-row:3;align-self:end;position:relative;z-index:2;margin:0 var(--pad) 16px;container-type:inline-size;min-width:0}
 .say .hook{font-size:clamp(20px,5.9cqi,27px);line-height:1.2;font-weight:600;margin-top:14px;max-width:21em;text-wrap:balance}
 .say .mark{--u:.86cqi}
-.soon{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));display:grid;justify-items:start;gap:12px}
+.soon{grid-column:1;grid-row:4;position:relative;z-index:3;margin:0 var(--pad) max(18px,env(safe-area-inset-bottom));display:grid;justify-items:start;gap:12px}
 .soon .row{justify-self:stretch;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .watch{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#120d0b;font-size:17px;font-weight:800}
 .watch i{width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:currentColor}
@@ -101,15 +102,15 @@ h2{font-size:clamp(38px,11.4vw,92px);line-height:.94;font-weight:850;font-stretc
 
 /* the scene */
 .scene{background:#000}
-.stage{position:relative;margin:0 auto;height:100vh;height:100svh;min-height:540px;max-height:940px;max-width:560px;overflow:hidden;background:#000}
-.shot{position:absolute;inset:0;margin:0;overflow:hidden;visibility:hidden}
+.stage{position:relative;display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(48px,1fr) auto auto auto;margin:0 auto;min-height:clamp(540px,100vh,940px);min-height:clamp(540px,100svh,940px);max-width:560px;overflow:hidden;background:#000}
+.shot{grid-column:1;grid-row:1/-1;display:grid;grid-template-columns:100%;grid-template-rows:subgrid;position:relative;margin:0;overflow:hidden;visibility:hidden;min-width:0}
 .shot.on{visibility:visible}
-.shot img{width:100%;height:100%;object-fit:cover;transform:var(--still);transform-origin:var(--o)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:var(--still);transform-origin:var(--o)}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 16%,#0000 52%,#000b 78%,#000)}
-figcaption{position:absolute;z-index:1;left:24px;right:24px;bottom:148px;text-align:center;font-size:clamp(25px,7.4vw,34px);line-height:1.16;font-weight:750;text-wrap:balance;text-shadow:0 2px 14px #000,0 0 3px #000}
+figcaption{grid-column:1;grid-row:3;align-self:end;position:relative;z-index:1;margin:0 24px 20px;text-align:center;font-size:clamp(25px,7.4vw,34px);line-height:1.16;font-weight:750;text-wrap:balance;text-shadow:0 2px 14px #000,0 0 3px #000}
 figcaption small{display:block;font-size:16px;font-weight:600;color:#ffb8a6;margin-bottom:6px}
 .cut{display:inline-block;width:.75em;height:.09em;background:currentColor;margin-left:.12em;vertical-align:.28em}
-.black{position:absolute;inset:0;background:#000;display:grid;place-items:center;text-align:center;visibility:hidden}
+.black{grid-column:1;grid-row:1/4;position:relative;z-index:1;background:#000;display:grid;place-items:center;text-align:center;visibility:hidden}
 .black p{font-size:clamp(34px,10vw,52px);line-height:1;font-weight:850;letter-spacing:-.03em}
 .over .black{visibility:visible}.over .shot{visibility:hidden}
 .over .black p{animation:late .5s .9s both}
@@ -117,11 +118,11 @@ figcaption small{display:block;font-size:16px;font-weight:600;color:#ffb8a6;marg
 .bar{position:absolute;z-index:3;top:14px;left:16px;right:16px;display:flex;gap:4px}
 .bar i{flex:1;height:3px;border-radius:2px;background:#fff5;overflow:hidden}
 .bar b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0}
-.ctl{position:absolute;z-index:3;left:0;right:0;bottom:62px;display:flex;gap:10px;justify-content:center}
+.ctl{grid-column:1;grid-row:4;position:relative;z-index:3;display:flex;flex-wrap:wrap;padding:0 16px;gap:10px;justify-content:center}
 .ctl button{min-height:48px;padding:0 20px;border-radius:24px;background:#000b;border:1.5px solid #fff9;font-size:17px;font-weight:700}
 #sceneNext{display:none}.still #sceneNext{display:block}
 .still.stepping #scenePlay{display:none}
-.made{position:absolute;z-index:3;left:16px;right:16px;bottom:20px;text-align:center;font-size:15px;line-height:1.3;color:#ddd3cd}
+.made{grid-column:1;grid-row:5;position:relative;z-index:3;margin:14px 16px 20px;text-align:center;font-size:15px;line-height:1.3;color:#ddd3cd}
 
 /* differences */
 .diff{padding:84px var(--pad) 72px;display:grid;gap:76px;max-width:1280px;margin:0 auto}
@@ -163,7 +164,7 @@ dialog::backdrop{background:#000}
 @keyframes hit{from{opacity:0;transform:translateY(14px)}}
 .move-ok .full.see>img{animation:push 9s ease-out both}
 
-@media (max-width:359px){.soon strong{font-size:19px}.dot{width:24px}.dot i{width:17px}.say{bottom:136px}.say .hook{font-size:19px}.soon span{font-size:15px}}
+@media (max-width:359px){.soon strong{font-size:19px}.dot{width:24px}.dot i{width:17px}.say .hook{font-size:19px}.soon span{font-size:15px}}
 @media (min-width:760px){
   .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px;overflow:visible;max-width:1280px;margin:0 auto;padding-top:44px}
   .rail li{min-width:0}
@@ -181,22 +182,22 @@ dialog::backdrop{background:#000}
   .x{top:24px;right:24px}
 }
 @media (min-width:760px) and (min-aspect-ratio:1/1){
-  .hero{max-height:none}
+  .hero{min-height:max(540px,100svh)}
   .slide:not(:first-child),.dot{display:none}
   .slide,.slide img{opacity:1}
   .slide img{top:0;object-position:100% 20%;-webkit-mask:none;mask:none;transform-origin:80% 35%}
   .slide::after{background:linear-gradient(#0009,#0000 26%,#0000 60%,#000b),linear-gradient(90deg,#000b,#0000 46%)}
   .move .slide.on img{animation:push 16s ease-in-out infinite alternate}
-  .hero .names{width:min(560px,44vw);top:36px}
-  .say{right:auto;width:min(500px,40vw);bottom:196px}.say .mark{--u:1cqi}.say .hook{font-size:clamp(24px,2.3vw,32px)}
-  .soon{bottom:36px}.soon strong{font-size:32px}.soon span{font-size:19px}
+  .hero .names{width:min(560px,44vw);margin-top:36px}
+  .say{justify-self:start;width:min(500px,40vw);margin-bottom:40px}.say .mark{--u:1cqi}.say .hook{font-size:clamp(24px,2.3vw,32px)}
+  .soon{margin-bottom:36px}.soon strong{font-size:32px}.soon span{font-size:19px}
   .scene{position:relative;isolation:isolate;overflow:hidden;padding:0!important}
   .scene::before{content:"";position:absolute;inset:-48px;z-index:-1;background:url(/art/lagos.webp) 0 30%/50% auto no-repeat,url(/art/lagos.webp) 100% 30%/50% auto no-repeat;filter:blur(24px) brightness(.4)}
 }
-@media (max-height:620px) and (max-width:759px){.say .mark{--u:.66cqi}.full .txt .mark{--u:.52cqi;margin:6px 0 12px}.full .txt .hook{font-size:18px}.full .txt .cliff{font-size:21px;margin-top:10px}.full .txt .coming{margin-top:8px}.full .txt{bottom:16px}.full .txt .mood{display:none}.say{bottom:116px}.say .m-lagos{--u:.48cqi}.say .hook{font-size:17px;margin-top:8px}.soon{gap:8px;bottom:max(12px,env(safe-area-inset-bottom))}.watch{min-height:44px}}
+@media (max-height:620px) and (max-width:759px){.say .mark{--u:.66cqi}.full .txt .mark{--u:.52cqi;margin:6px 0 12px}.full .txt .hook{font-size:18px}.full .txt .cliff{font-size:21px;margin-top:10px}.full .txt .coming{margin-top:8px}.full .txt{bottom:16px}.full .txt .mood{display:none}.say{margin-bottom:10px}.say .m-lagos{--u:.48cqi}.say .hook{font-size:17px;margin-top:8px}.soon{gap:8px;margin-bottom:max(12px,env(safe-area-inset-bottom))}.watch{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-@media (min-width:600px) and (max-aspect-ratio:1/1){.say .mark{--u:.5cqi}.soon strong{font-size:28px}.soon span{font-size:18px}.say .hook{font-size:27px}.say{bottom:176px}}
+@media (min-width:600px) and (max-aspect-ratio:1/1){.say .mark{--u:.5cqi}.soon strong{font-size:28px}.soon span{font-size:18px}.say .hook{font-size:27px}.say{margin-bottom:26px}}
 /* phones: the pictures sit lower so the third name line clears the headwrap */
 @media (max-width:759px){.slide img{top:calc(7% + 24px)}.s-lagos img{transform-origin:30% 12%}}
 
@@ -222,10 +223,10 @@ a:hover{color:var(--sig)}
 .fineprint{margin-top:10px;font-size:16px;color:var(--haze);max-width:40em}
 .card{text-decoration:none;color:inherit}
 .card:hover{color:inherit}
-html:not(.js) .stage{height:auto;max-height:none;min-height:0;overflow:visible}
-html:not(.js) .shot{position:relative;inset:auto;visibility:visible;height:80vh;margin-bottom:8px}
-html:not(.js) .shot figcaption{bottom:24px}
-html:not(.js) .black{position:relative;inset:auto;visibility:visible;padding:60px 0}
+html:not(.js) .stage{display:block;min-height:0;overflow:visible}
+html:not(.js) .shot{display:block;visibility:visible;height:80vh;margin-bottom:8px}
+html:not(.js) .shot figcaption{position:absolute;left:0;right:0;bottom:4px}
+html:not(.js) .black{visibility:visible;padding:60px 0}
 html:not(.js) .bar{display:none}
 html:not(.js) .made{position:static;padding:12px 16px 24px}
 html:not(.js) .slide:not(:first-child){display:none}
@@ -326,3 +327,7 @@ thead th{font-size:15px;color:var(--haze)}
 .watch{text-decoration:none}
 .watch:hover{color:#120d0b}
 @media (min-width:760px){.soon strong{font-size:24px}}
+
+.why .wins{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:10px;max-width:60ch}
+.why .wins li{border-left:4px solid var(--sig);padding-left:12px;font-size:16px;line-height:1.45}
+.why .wins b{display:block;font-size:22px;line-height:1.2}

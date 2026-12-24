@@ -10,7 +10,7 @@ const QUESTIONS = [
   ['What will it cost?', `${OURS.monthly} a month or ${OURS.yearly} a year, as planned. There is no weekly plan. Prices may change before the apps open.`],
   ['Will there be coins?', 'No coins are planned.'],
   ['Are there ads?', `As planned, one ad plays before each episode from episode ${OURS.adFromEpisode}.`],
-  ['How do the endings work?', `Each series is planned with ${OURS.endings} endings and you pick. ${ENDINGS}`],
+  ['How do the endings work?', `You pick. ${ENDINGS}`],
   ['Is it made with AI?', 'Yes. The series will be made with AI. The people in the pictures are not real and the stories are fiction.'],
   ['What can I watch first?', `Six series are in planning, with African and African American leads: ${SHOWS.map((s) => s.title).join(', ')}.`],
   ['Which phones?', 'iPhone and Android are planned.'],
@@ -21,11 +21,11 @@ export const sitePages = () => [
   {
     path: '/how-it-works/', kind: 'info',
     title: `Price and how it works: ${OURS.monthly} a month, planned`,
-    desc: `${FULL} is planned at ${OURS.monthly} a month or ${OURS.yearly} a year, with no coins and no weekly plan. Endings are ${OURS.ending} or in a plan.`,
+    desc: `${FULL} is planned at ${OURS.monthly} a month or ${OURS.yearly} a year, with no coins and no weekly plan. ${ENDINGS}`,
     crumbs: [['Price and how it works', '/how-it-works/']],
     main: `<section class="lead"><p class="soonline">${SOON}</p>
 <h1>What K.E.T. will cost, and how it works</h1>
-<p class="answer">${FULL} is planned at ${OURS.monthly} a month or ${OURS.yearly} a year. There are no coins and no weekly plan. Ads play before episodes from episode ${OURS.adFromEpisode}. You pick each series’ ending; endings cost ${OURS.ending} or come with a plan. The apps are not out yet.</p></section>
+<p class="answer">${FULL} is planned at ${OURS.monthly} a month or ${OURS.yearly} a year. There are no coins and no weekly plan. Ads play before episodes from episode ${OURS.adFromEpisode}. You pick each series’ ending. ${ENDINGS} The apps are not out yet.</p></section>
 <section><h2>The planned price</h2>
 ${table('Planned, and may change before the apps open.', ['What', 'Planned'], [
     ['Monthly plan', `${OURS.monthly} a month`],
@@ -40,7 +40,7 @@ ${table('Planned, and may change before the apps open.', ['What', 'Planned'], [
 <ol class="steps">
 <li>Pick one of the series. Each one is planned with ${OURS.episodes} episodes, watched on your phone, upright.</li>
 <li>Watch the first six episodes. From episode ${OURS.adFromEpisode}, one ad plays before each episode.</li>
-<li>Pick your ending. Every series is planned with ${OURS.endings}. ${ENDINGS}</li>
+<li>Pick your ending. ${ENDINGS}</li>
 </ol>
 <p>So all ${OURS.episodes} episodes are planned without coins. ${ENDINGS}</p></section>
 <section><h2>Next</h2><p><a href="/compare/short-drama-app-prices/">What other short drama apps list today</a></p>${seriesList()}</section>`,
@@ -62,12 +62,12 @@ ${table('Planned, and may change before the apps open.', ['What', 'Planned'], [
   {
     path: '/questions/', kind: 'info',
     title: 'Questions and answers about price, coins, endings and AI',
-    desc: `Plain answers about ${FULL}: not out yet, ${PLANNED}, no coins, ${OURS.endings} endings a series, made with AI.`,
+    desc: `Plain answers about ${FULL}: not out yet, ${PLANNED}, no coins, made with AI. ${ENDINGS}`,
     crumbs: [['Questions', '/questions/']],
     faq: QUESTIONS,
     main: `<section class="lead"><p class="soonline">${SOON}</p>
 <h1>Questions and answers</h1>
-<p class="answer">${FULL} is not out yet. It is planned at ${OURS.monthly} a month or ${OURS.yearly} a year, without coins or a weekly plan. It will show vertical dramas with African and African American leads, made with AI. You pick each ending; endings are paid, as below.</p></section>
+<p class="answer">${FULL} is not out yet. It is planned at ${OURS.monthly} a month or ${OURS.yearly} a year, without coins or a weekly plan. It will show vertical dramas with African and African American leads, made with AI. You pick each ending. ${ENDINGS}</p></section>
 ${faqBlock(QUESTIONS, 'What people ask')}`,
   },
   {

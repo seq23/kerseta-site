@@ -286,7 +286,7 @@ export function rivalPages() {
       return { faq, html: `<p class="answer">Short drama apps listed plans from ${price('afroshorts', 0)} to ${price('dramawave', 2)} on 23 Dec 2026, and several bill by the week, up to ${price('netshort', 3)}. Most also sell coins or one-time packs. ${FULL} is coming soon, planned at ${M} a month with no coins.</p>
 ${sec('Subscriptions and packs', table(`As ${LISTED}. “Not stated” means the listing gives no period.`, ['App', 'Subscriptions', 'Coins or one-time buys'], [
         ...ids.map((id) => [RIVALS[id].name, RIVALS[id].plans.map(([, a, per]) => `${a}${per ? ' ' + per : ' (period not stated)'}`).join(', '), RIVALS[id].packs.map(([, a]) => a).join(', ')]),
-        ['K.E.T. (planned)', `${M} a month, ${Y} a year`, `No coins. Endings ${OURS.ending} or in a plan`],
+        ['K.E.T. (planned)', `${M} a month, ${Y} a year`, `No coins. ${ENDINGS}`],
       ]))}
 ${sec('How to read the table', p('A weekly price looks small and adds up four or five times a month. A “membership” with no period could be any length, so check before you pay. Coin totals are the hardest to judge, because no listing we read says what finishing a story takes.', 'So we do not say which app costs least to finish a series. Nobody we checked publishes enough to know.'))}
 ${sec('Our side of it', p(`${OURS.name} plans ${OURS.episodes} episodes a series without coins, one ad before each from episode ${OURS.adFromEpisode}, and no weekly plan. ${ENDINGS}`, 'The other eight are open today. We are not.'))}

@@ -6,7 +6,7 @@ export const FULL = `${OURS.short} ${OURS.name}`;
 export const SOON = 'Coming soon to the App Store and Google Play';
 export const PLANNED = `planned ${OURS.monthly} a month or ${OURS.yearly} a year`;
 // The sentence that travels with every "20 episodes" claim: the endings cost extra.
-export const ENDINGS = `The three endings are paid: ${OURS.ending} each, or included in a plan.`;
+export const ENDINGS = `Three endings are planned, ${OURS.ending} each, or included in a plan.`;
 
 export const day = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);

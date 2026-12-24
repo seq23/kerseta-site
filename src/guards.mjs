@@ -132,7 +132,7 @@ export function check({ pages, files, config, data, today = new Date() }) {
   }
   for (const p of pages.filter((x) => x.kind.startsWith('rival'))) {
     if (!p.html.includes('When we are not the right choice')) bad.push(`${p.path}: no "when we are not the right choice"`);
-    if (!p.html.includes('<table') && !p.path.includes('/cancel-')) bad.push(`${p.path}: no table of its own`);
+    if (!p.html.includes('<table')) bad.push(`${p.path}: no table of its own`);
   }
   for (const o of overlaps(pages.filter((x) => x.kind.startsWith('rival')))) {
     const line = `${o.a} and ${o.b} share ${Math.round(o.share * 100)}% of their words`;
