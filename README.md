@@ -23,7 +23,7 @@ wrangler deploy --dry-run
 
 ## Before it goes public (`site.config.mjs`)
 
-1. `COMPANY_NAME` and `CONTACT_EMAIL`: not decided. A public build refuses to run while either is empty.
+1. `COMPANY_NAME` and `CONTACT_EMAIL`: set (1 Jan 2027). A public build refuses to run while either is empty.
 2. `SITE_URL`: the real address. A public build refuses the example address.
 3. `PUBLIC: true`: removes noindex and announces the sitemap.
 4. `REDIRECT_TO`: once a domain exists, set it to the same value as `SITE_URL`; the workers.dev address then sends every path there with a 301.
